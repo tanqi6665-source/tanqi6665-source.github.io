@@ -52,14 +52,16 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 <div class="hero">
-  <h2>45 款 2025-2026 必备开源神器</h2>
-  <p>精选自 GitHub 万星项目 · 涵盖 AI、开发、效率、设计、自托管 · 全部开源可私有化部署 · 点击直达 GitHub</p>
+  <h2>58 款 2025-2026 必备开源神器 · 新增 AI模型托管专区</h2>
+  <p>精选自 GitHub 万星项目 · 涵盖 AI模型托管、AI应用、开发、效率、创作、自托管 · 全部开源可私有化部署 · 已按 M5 Pro 64GB 优选 · 点击直达 GitHub</p>
 </div>
 <div class="toolbar">
   <div class="search">🔍<input id="searchInput" placeholder="搜索：如 AI、PDF、视频、自动化..."></div>
   <div class="filters">
     <button class="chip active" data-filter="all">全部</button>
-    <button class="chip" data-filter="ai">🤖 AI</button>
+    <button class="chip" data-filter="model">🧠 模型托管</button>
+    <button class="chip" data-filter="ai">🤖 AI应用</button>
+    <button class="chip" data-filter="write">✍️ 写作</button>
     <button class="chip" data-filter="dev">👨‍💻 开发</button>
     <button class="chip" data-filter="eff">⚡ 效率</button>
     <button class="chip" data-filter="media">🎨 创作</button>
@@ -118,6 +120,20 @@ const data=[
 {c:"selfhost",n:"Mattermost",repo:"mattermost/mattermost",s:"—",d:"开源 Slack，团队自托管聊天。"},
 {c:"selfhost",n:"Hugo",repo:"gohugoio/hugo",s:"88k",d:"极速静态网站生成器，搭博客文档首选。"},
 {c:"selfhost",n:"Jellyfin",repo:"jellyfin/jellyfin",s:"—",d:"开源家庭影院，替代 Plex/Emby。"},
+
+{c:"model",n:"Qwen3.8-27B ⭐推荐",repo:"QwenLM/Qwen3",s:"27B",d:"Apache2.0 · 262K长文 · 你的M5 Pro 64GB首选，中文写作/多模态最强，一键 ollama pull qwen3:32b"},
+{c:"model",n:"gpt-oss-20b",repo:"openai/gpt-oss",s:"21B",d:"Apache2.0 · 12GB显存 · OpenAI开源推理模型，16GB机器秒跑，适合写作润色"},
+{c:"model",n:"gpt-oss-120b",repo:"openai/gpt-oss",s:"117B",d:"Apache2.0 · 单80GB卡 · 最强单卡开源模型，推理能力接近闭源"},
+{c:"model",n:"Gemma 4 27B",repo:"google/gemma",s:"27B",d:"Apache2.0 · 256K上下文 · 谷歌多语言140种，写作自然度最高"},
+{c:"model",n:"DeepSeek-V4-Flash",repo:"deepseek-ai/DeepSeek-V3",s:"671B",d:"MIT · 1M超长文 · 推理天花板，多GPU托管，低成本API兼容"},
+{c:"model",n:"GLM-5.3-Flash",repo:"zai-org/GLM-4.5",s:"106B",d:"MIT · 1M上下文 · 智谱Coding Agent最强，终端任务88分"},
+{c:"model",n:"Devstral Small 2",repo:"mistralai/mistral-inference",s:"24B",d:"Apache2.0 · 256K · 代码Agent专用，M5上14GB可跑，写代码神器"},
+{c:"model",n:"Kimi K3",repo:"MoonshotAI/Kimi-K2",s:"1T",d:"Moonshot · 1M上下文 · 长文总结/读论文最强，需多GPU"},
+{c:"write",n:"Inkstone 墨石 ⭐推荐",repo:"JhuoW/Inkstone",s:"1.2k",d:"AGPL · AI写作+审阅打分100分制，公式/Mermaid全支持，离线可用，Mac/Win/Linux"},
+{c:"write",n:"Textus",repo:"CatVinci-Studio/Textus",s:"4k",d:"MIT · 下一代写作IDE，WYSIWYG Markdown，接Ollama本地模型，可导入Obsidian"},
+{c:"write",n:"MarkFlowy",repo:"drl990114/MarkFlowy",s:"2k",d:"MIT · Rust高性能，大文件不卡，本地优先，接Ollama/DeepSeek"},
+{c:"write",n:"OpenWrite 长篇",repo:"ilrein/openwrite",s:"500",d:"AGPL · 小说/剧本专用，1句话→故事地图→分章正文，人物库管理"},
+{c:"write",n:"iML 编辑器",repo:"imoling/iml-markdown-editor",s:"1k",d:"MIT · Mac原生，空行唤AI，本地生图/转写，笔记不出门"},
 ];
 const grid=document.getElementById('grid'),count=document.getElementById('count'),input=document.getElementById('searchInput');
 let active='all',q='';
@@ -126,7 +142,7 @@ function render(){
   count.textContent=`显示 ${list.length} / ${data.length}`;
   grid.innerHTML=list.map(x=>`
   <div class="card">
-    <div class="card-top"><span class="badge">${x.c==='ai'?'AI':x.c==='dev'?'开发':x.c==='eff'?'效率':x.c==='media'?'创作':'自托管'}</span><span class="stars">⭐ ${x.s}</span></div>
+    <div class="card-top"><span class="badge">${x.c==='model'?'模型托管':x.c==='write'?'写作':x.c==='ai'?'AI应用':x.c==='dev'?'开发':x.c==='eff'?'效率':x.c==='media'?'创作':'自托管'}</span><span class="stars">⭐ ${x.s}</span></div>
     <h3>${x.n} <span>${x.repo}</span></h3>
     <p>${x.d}</p>
     <div class="card-actions">
