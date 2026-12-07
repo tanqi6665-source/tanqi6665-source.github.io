@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开源神器收藏夹 · tanqi.ccwu.cc</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0f0c29;--bg2:#302b63;--card:rgba(255,255,255,.08);--border:rgba(255,255,255,.15);--accent:#667eea;--accent2:#f093fb}
+body{font-family:-apple-system,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;min-height:100vh;background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(15,12,41,.75);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.nav h1{font-size:1.15rem;background:linear-gradient(135deg,#667eea,#f093fb);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-right{display:flex;gap:10px;align-items:center}
+.nav-right a,.nav-right button{font-size:.85rem;padding:8px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:#fff;cursor:pointer;transition:.2s}
+.nav-right a:hover,.nav-right button:hover{background:rgba(255,255,255,.18)}
+.hero{max-width:1100px;margin:30px auto 10px;padding:0 20px;text-align:center}
+.hero h2{font-size:2rem;margin-bottom:8px}
+.hero p{color:#a0a0c0;font-size:.95rem}
+.toolbar{max-width:1100px;margin:18px auto;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:.9rem}
+.search input::placeholder{color:#8a8ab0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:20px;font-size:.8rem;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:.2s;color:#d0d0e8}
+.chip.active{background:linear-gradient(135deg,#667eea,#764ba2);border-color:transparent;color:#fff}
+.count{color:#8a8ab0;font-size:.85rem;margin-left:auto}
+.grid{max-width:1100px;margin:18px auto 60px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:.2s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:rgba(102,126,234,.5);background:rgba(255,255,255,.12)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:.68rem;padding:4px 8px;border-radius:20px;background:rgba(102,126,234,.25);border:1px solid rgba(102,126,234,.4);color:#c3c8ff;white-space:nowrap}
+.stars{font-size:.78rem;color:#ffd166;display:flex;align-items:center;gap:4px}
+.card h3{font-size:1rem;line-height:1.3}
+.card h3 span{font-weight:400;color:#a0a0c0;font-size:.82rem}
+.card p{font-size:.84rem;color:#c8c8dc;line-height:1.5;flex:1}
+.card-actions{display:flex;gap:8px}
+.btn{flex:1;text-align:center;padding:8px 10px;border-radius:8px;font-size:.82rem;border:1px solid var(--border);background:rgba(255,255,255,.08);transition:.2s}
+.btn.primary{background:linear-gradient(135deg,#667eea,#764ba2);border-color:transparent}
+.btn:hover{filter:brightness(1.15)}
+.footer{text-align:center;color:#7a7a9a;font-size:.8rem;padding:30px 20px;border-top:1px solid var(--border);margin-top:20px}
+.tag{position:absolute;top:10px;right:10px;font-size:.62rem;padding:3px 7px;border-radius:6px;background:rgba(240,147,251,.2);border:1px solid rgba(240,147,251,.4);color:#f5b8ff}
+</style>
+</head>
+<body>
+<div class="nav">
+  <h1>⭐ 开源神器收藏夹</h1>
+  <div class="nav-right">
+    <a href="/">← 返回主页</a>
+    <a href="https://github.com/tanqi6665-source" target="_blank">🐙 GitHub</a>
+    <button onclick="document.getElementById('searchInput').focus()">🔍 搜索</button>
+  </div>
+</div>
+<div class="hero">
+  <h2>45 款 2025-2026 必备开源神器</h2>
+  <p>精选自 GitHub 万星项目 · 涵盖 AI、开发、效率、设计、自托管 · 全部开源可私有化部署 · 点击直达 GitHub</p>
+</div>
+<div class="toolbar">
+  <div class="search">🔍<input id="searchInput" placeholder="搜索：如 AI、PDF、视频、自动化..."></div>
+  <div class="filters">
+    <button class="chip active" data-filter="all">全部</button>
+    <button class="chip" data-filter="ai">🤖 AI</button>
+    <button class="chip" data-filter="dev">👨‍💻 开发</button>
+    <button class="chip" data-filter="eff">⚡ 效率</button>
+    <button class="chip" data-filter="media">🎨 创作</button>
+    <button class="chip" data-filter="selfhost">🏠 自托管</button>
+  </div>
+  <span class="count" id="count"></span>
+</div>
+<div class="grid" id="grid"></div>
+<div class="footer">
+  由 tanqi.ccwu.cc 精选整理 · 数据截至 2026-11 · Star 数为动态 · 持续更新中<br>
+  <span style="opacity:.7">提示：全部项目均可一键 fork 到你的 GitHub，私有化部署更安全</span>
+</div>
+<script>
+const data=[
+{c:"ai",n:"Ollama",repo:"ollama/ollama",s:"184k",d:"一条命令本地跑大模型（Llama3/DeepSeek/Qwen），OpenAI 兼容 API，本地 AI 基石。"},
+{c:"ai",n:"Open WebUI",repo:"open-webui/open-webui",s:"156k",d:"给 Ollama 配个 ChatGPT 界面，支持 RAG/插件/联网，私有化 ChatGPT。"},
+{c:"ai",n:"Dify",repo:"langgenius/dify",s:"151k",d:"可视化搭建 AI Agent、RAG 工作流，一站式 LLM 应用平台。"},
+{c:"ai",n:"ComfyUI",repo:"comfyanonymous/ComfyUI",s:"143k",d:"节点式 AI 绘画工作流，出图可控性远超 WebUI。"},
+{c:"ai",n:"LangChain",repo:"langchain-ai/langchain",s:"147k",d:"LLM 应用基础框架，Chains / Agents / RAG 必学。"},
+{c:"ai",n:"Langflow",repo:"langflow-ai/langflow",s:"155k",d:"拖拽式构建 AI Agent 与工作流，LangChain 可视化版。"},
+{c:"ai",n:"DeepSeek-V3",repo:"deepseek-ai/DeepSeek-V3",s:"104k",d:"国产开源中文最强模型之一，写材料读长文首选。"},
+{c:"ai",n:"Cherry Studio",repo:"CherryHQ/cherry-studio",s:"43k",d:"多模型聚合聊天 + Agent 助手市场，AI 生产力工作室。"},
+{c:"ai",n:"Browser-use",repo:"browser-use/browser-use",s:"116k",d:"让 AI Agent 自动操作浏览器完成网页任务。"},
+{c:"ai",n:"opencode",repo:"anomalyco/opencode",s:"225k",d:"终端 AI 编程 Agent，直接读代码改 Bug 跑测试，不绑 IDE。"},
+{c:"ai",n:"DeepSeek Harness",repo:"deepseek-ai/deepseek-harness",s:"289k",d:"DeepSeek 官方 Agent 框架，插件化 + WebUI，2026 新王。"},
+{c:"ai",n:"Claude Code",repo:"anthropics/claude-code",s:"157k",d:"Anthropic 官方终端编程 Agent，处理代码+Git 全流程。"},
+{c:"dev",n:"VS Code",repo:"microsoft/vscode",s:"194k",d:"全球最多人用的代码编辑器，插件生态无敌。"},
+{c:"dev",n:"n8n",repo:"n8n-io/n8n",s:"206k",d:"开源 Zapier，400+集成可视化自动化，替代付费 SaaS。"},
+{c:"dev",n:"Supabase",repo:"supabase/supabase",s:"105k",d:"开源 Firebase，Postgres + 认证 + 存储 + 实时，开箱后端。"},
+{c:"dev",n:"Next.js",repo:"vercel/next.js",s:"141k",d:"React 全栈框架，Vercel 出品，建站首选。"},
+{c:"dev",n:"Tauri",repo:"tauri-apps/tauri",s:"108k",d:"用 Web 前端构建跨平台桌面 App，体积小过 Electron 10倍。"},
+{c:"dev",n:"shadcn/ui",repo:"shadcn-ui/ui",s:"102k",d:"可复制粘贴的精美 UI 组件库，Next.js 标配。"},
+{c:"dev",n:"Bun",repo:"oven-sh/bun",s:"100k",d:"全栈 JS 运行时，秒级启动替代 Node + npm。"},
+{c:"dev",n:"PocketBase",repo:"pocketbase/pocketbase",s:"44k",d:"单二进制文件后端，数据库/认证/文件存储全有。"},
+{c:"dev",n:"Coolify",repo:"coollabsio/coolify",s:"46k",d:"自托管 PaaS，一键部署替代 Vercel/Netlify。"},
+{c:"dev",n:"lazygit",repo:"jesseduffield/lazygit",s:"83k",d:"终端 Git 可视化，提交/分支/冲突点几下就行。"},
+{c:"dev",n:"Zed",repo:"zed-industries/zed",s:"96k",d:"Rust 高性能协作编辑器，AI Agent 面板内置。"},
+{c:"dev",n:"Hono",repo:"honojs/hono",s:"20k",d:"超轻量边缘 Web 框架，Cloudflare Workers 首选。"},
+{c:"eff",n:"PowerToys",repo:"microsoft/PowerToys",s:"140k",d:"微软官方系统增强包：分屏/重命名/取色/启动器。"},
+{c:"eff",n:"LocalSend",repo:"localsend/localsend",s:"95k",d:"局域网秒传文件，手机电脑互传无微信压缩。"},
+{c:"eff",n:"Stirling-PDF",repo:"Stirling-Tools/Stirling-PDF",s:"95k",d:"本地 PDF 工具箱：合并/拆分/转Word/OCR/水印，隐私安全。"},
+{c:"eff",n:"uBlock Origin",repo:"gorhill/uBlock",s:"68k",d:"浏览器广告拦截事实标准，轻量高效。"},
+{c:"eff",n:"Superpowers",repo:"obra/superpowers",s:"313k",d:"教 AI 助手先想清需求再动手，显著减少瞎改代码。"},
+{c:"eff",n:"Stirling-PDF",repo:"Frooodle/Stirling-PDF",s:"77k",d:"备用地址，新版更全量 PDF 操作。"},
+{c:"media",n:"Excalidraw",repo:"excalidraw/excalidraw",s:"122k",d:"手绘风白板画架构图，团队协作标配。"},
+{c:"media",n:"OBS Studio",repo:"obsproject/obs-studio",s:"78k",d:"录屏直播标准答案，主播网课必备。"},
+{c:"media",n:"yt-dlp",repo:"yt-dlp/yt-dlp",s:"202k",d:"上千网站视频/音频下载，素材收集神器。"},
+{c:"media",n:"GIMP",repo:"GNOME/gimp",s:"6k",d:"开源 Photoshop，日常修图抠图足够。"},
+{c:"media",n:"Kdenlive",repo:"KDE/kdenlive",s:"5k",d:"免费多轨视频剪辑，多轨/字幕/转场全有。"},
+{c:"media",n:"VLC",repo:"videolan/vlc",s:"—",d:"万能播放器，全格式通吃。"},
+{c:"selfhost",n:"Immich",repo:"immich-app/immich",s:"98k",d:"自托管相册，替代 Google Photos，AI 识别人脸。"},
+{c:"selfhost",n:"Uptime Kuma",repo:"louislam/uptime-kuma",s:"86k",d:"炫酷网站/服务存活监控，支持多通知。"},
+{c:"selfhost",n:"Grafana",repo:"grafana/grafana",s:"74k",d:"监控大盘可视化，配合 Prometheus 使用。"},
+{c:"selfhost",n:"Syncthing",repo:"syncthing/syncthing",s:"83k",d:"P2P 文件同步，无中心化私有云。"},
+{c:"selfhost",n:"Nextcloud",repo:"nextcloud/server",s:"—",d:"私有网盘 + 文档 + 日历，全能替代 Google Drive。"},
+{c:"selfhost",n:"Mattermost",repo:"mattermost/mattermost",s:"—",d:"开源 Slack，团队自托管聊天。"},
+{c:"selfhost",n:"Hugo",repo:"gohugoio/hugo",s:"88k",d:"极速静态网站生成器，搭博客文档首选。"},
+{c:"selfhost",n:"Jellyfin",repo:"jellyfin/jellyfin",s:"—",d:"开源家庭影院，替代 Plex/Emby。"},
+];
+const grid=document.getElementById('grid'),count=document.getElementById('count'),input=document.getElementById('searchInput');
+let active='all',q='';
+function render(){
+  const list=data.filter(x=> (active==='all'||x.c===active) && (!q || (x.n+x.repo+x.d).toLowerCase().includes(q)));
+  count.textContent=`显示 ${list.length} / ${data.length}`;
+  grid.innerHTML=list.map(x=>`
+  <div class="card">
+    <div class="card-top"><span class="badge">${x.c==='ai'?'AI':x.c==='dev'?'开发':x.c==='eff'?'效率':x.c==='media'?'创作':'自托管'}</span><span class="stars">⭐ ${x.s}</span></div>
+    <h3>${x.n} <span>${x.repo}</span></h3>
+    <p>${x.d}</p>
+    <div class="card-actions">
+      <a class="btn primary" href="https://github.com/${x.repo}" target="_blank">去 GitHub</a>
+      <a class="btn" href="https://github.com/${x.repo}/fork" target="_blank">Fork</a>
+    </div>
+  </div>`).join('');
+}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;render()}));
+input.addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+render();
+</script>
+</body>
+</html>
